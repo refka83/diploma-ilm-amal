@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>رحلتي مع دبلومة العلم والعمل</title>
+    <!-- خط عربي مريح وواضح: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf4f7',
+                            100: '#fce7ef',
+                            200: '#fad0e0',
+                            300: '#f5a9c5',
+                            400: '#ed74a2',
+                            500: '#df4a82',
+                            600: '#c72c64',
+                            700: '#a71f4e',
+                            800: '#8b1c42',
+                            900: '#741b3a',
+                        },
+                        plum: {
+                            50: '#f7f3f9',
+                            100: '#efe6f3',
+                            200: '#dfd0e7',
+                            300: '#c6acd3',
+                            400: '#a87fb8',
+                            500: '#8c5a9c',
+                            600: '#754483',
+                            700: '#61376b',
+                            800: '#512f59',
+                            900: '#452a4c',
+                        },
+                        gold: {
+                            50: '#fefaf0',
+                            100: '#fdf2d6',
+                            200: '#fae2a8',
+                            300: '#f6cb6f',
+                            400: '#f1b03c',
+                            500: '#e8941c',
+                            600: '#c97114',
+                        },
+                        sage: {
+                            50: '#f2f9f5',
+                            100: '#e1f2e8',
+                            500: '#3ea06b',
+                            600: '#2d8254',
+                            700: '#256744',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(140, 90, 156, 0.08), 0 2px 6px -1px rgba(140, 90, 156, 0.04)',
+                        'card': '0 8px 30px -4px rgba(117, 68, 131, 0.07)',
+                        'gold': '0 4px 15px -2px rgba(232, 148, 28, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* إعدادات عامة وتكبير الخط */
+        :root {
+            --font-scale: 1;
+        }
+        html {
+            font-size: calc(16px * var(--font-scale));
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(135deg, #fdf8fa 0%, #f7f2f9 50%, #fdf5f8 100%);
+            min-height: 100vh;
+            color: #452a4c;
+            overflow-x: hidden;
+        }
+        /* إخفاء شريط التمرير في التقويم الأفقي */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* تأثيرات حركية أنيقة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .animate-pop-in {
+            animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        /* شريط التقدم المخطط */
+        .progress-bar-fill {
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* تأثير البطاقة المنجزة */
+        .task-card {
+            transition: all 0.25s ease;
+        }
+        .task-card.completed {
+            background: linear-gradient(135deg, #f2f9f5 0%, #e9f6ee 100%);
+            border-color: #a7dfc0;
+        }
+        /* كانفاس الاحتفال */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        /* مساحة آمنة للشريط السفلي */
+        .pb-safe-nav {
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+        }
+        .bottom-nav {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        /* تأثير الزجاج */
+        .glass {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-200 selection:text-plum-900">
+
+    <!-- كانفاس للاحتفالات البصرية (دون صوت) -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- حاوية الإشعارات العائمة (Toasts) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-md flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- شاشة الترحيب الأولى -->
+    <div id="welcome-screen" class="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-gradient-to-br from-brand-50 via-plum-50 to-white hidden">
+        <div class="w-full max-w-md bg-white rounded-[2rem] shadow-card border border-brand-100 p-7 text-center animate-pop-in">
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-tr from-brand-400 to-plum-500 flex items-center justify-center shadow-soft animate-float">
+                <span class="text-4xl">🌸</span>
+            </div>
+            <h1 class="text-2xl font-extrabold text-plum-900 mb-2">رحلتي مع دبلومة العلم والعمل</h1>
+            <p class="text-plum-600 text-sm leading-relaxed mb-6">
+                أهلاً بكِ يا رفيقة الدرب في مساحتكِ الشخصية للمواظبة، وتنظيم الوقت، واستدراك ما فات بهدوء ويسر. تذكري دائماً: قليل دائم خير من كثير منقطع.
+            </p>
+            <form id="welcome-form" class="space-y-4">
+                <div class="text-right">
+                    <label for="welcome-name-input" class="block text-sm font-bold text-plum-800 mb-1.5">كيف تحبين أن نناديكِ؟</label>
+                    <input type="text" id="welcome-name-input" required maxlength="40" placeholder="اكتبي اسمكِ الكريم..."
+                        class="w-full px-4 py-3.5 rounded-2xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent text-plum-900 text-center font-medium transition">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-brand-500 to-plum-600 text-white font-bold text-base shadow-soft hover:opacity-95 active:scale-[0.98] transition">
+                    ابدئي رحلتكِ المباركة ✨
+                </button>
+            </form>
+            <p class="mt-5 text-[11px] text-plum-400 leading-relaxed">
+                يُحفظ تقدمكِ تلقائياً على هذا الجهاز والمتصفح فقط. لا نجمع أو نرسل أي بيانات.
+            </p>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للتطبيق -->
+    <div id="app-container" class="max-w-2xl mx-auto min-h-screen flex flex-col hidden">
+        
+        <!-- الشريط العلوي المدمج (أزرار التحكم بالخط والإعدادات) -->
+        <header class="sticky top-0 z-30 glass border-b border-plum-100/80 px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-400 to-plum-500 flex items-center justify-center text-white text-sm shadow-sm">
+                    🌷
+                </div>
+                <span class="font-extrabold text-sm sm:text-base text-plum-900 tracking-tight">رحلتي مع دبلومة العلم والعمل</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button id="btn-font-dec" title="تصغير الخط" class="w-8 h-8 rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 font-bold text-xs flex items-center justify-center transition">أ-</button>
+                <button id="btn-font-inc" title="تكبير الخط" class="w-8 h-8 rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 font-bold text-sm flex items-center justify-center transition">أ+</button>
+                <button id="btn-open-settings" title="الإعدادات والنسخ الاحتياطي" class="w-8 h-8 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 flex items-center justify-center transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- حاوية الأقسام الأربعة -->
+        <main class="flex-1 px-4 pt-3 pb-safe-nav">
+
+            <!-- ========================================== -->
+            <!-- القسم 1: تكاليفي -->
+            <!-- ========================================== -->
+            <section id="tab-tasks" class="tab-section space-y-4 animate-fade-in">
+                
+                <!-- لوحة القيادة الرئيسية (مدمجة وأنيقة) -->
+                <div class="rounded-[1.75rem] bg-gradient-to-l from-plum-800 via-plum-700 to-brand-600 text-white p-4 sm:p-5 shadow-card relative overflow-hidden">
+                    <!-- زخرفة خلفية ناعمة -->
+                    <div class="absolute -left-8 -top-8 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+                    <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-gold-300/15 blur-xl pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div>
+                                <p id="dashboard-greeting" class="text-base sm:text-lg font-extrabold leading-snug">أهلاً بكِ</p>
+                                <p id="dashboard-quote" class="text-xs text-brand-100 mt-0.5 leading-relaxed">قليل دائم خير من كثير منقطع</p>
+                            </div>
+                            <div class="shrink-0 text-left bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl px-3 py-1.5">
+                                <div class="flex items-center gap-1 text-gold-200 font-extrabold text-sm">
+                                    <span>✨</span>
+                                    <span id="dashboard-xp">0 XP</span>
+                                </div>
+                                <div id="dashboard-level" class="text-[11px] text-white/90 font-medium">بداية مباركة</div>
+                            </div>
+                        </div>
+
+                        <!-- شريط تقدم اليوم -->
+                        <div class="bg-white/10 rounded-2xl p-2.5 border border-white/10">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span id="dashboard-progress-label" class="font-bold text-white">إنجاز اليوم: 0 من 0</span>
+                                <span id="dashboard-progress-pct" class="font-extrabold text-gold-200">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+                                <div id="dashboard-progress-bar" class="progress-bar-fill h-full rounded-full bg-gradient-to-l from-gold-300 to-amber-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- التقويم الأسبوعي التفاعلي (السبت - الجمعة) -->
+                <div class="bg-white rounded-[1.5rem] p-3 shadow-soft border border-plum-100">
+                    <div class="flex items-center justify-between mb-2.5 px-1">
+                        <div class="flex items-center gap-1.5">
+                            <button id="btn-prev-week" class="w-8 h-8 rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 flex items-center justify-center transition" title="الأسبوع السابق">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <span id="calendar-month-label" class="text-sm font-bold text-plum-800 px-1"></span>
+                            <button id="btn-next-week" class="w-8 h-8 rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 flex items-center justify-center transition" title="الأسبوع التالي">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                        </div>
+                        <button id="btn-go-today" class="px-3 py-1 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">
+                            اليوم
+                        </button>
+                    </div>
+                    <!-- أيام الأسبوع السبعة -->
+                    <div id="week-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+
+                <!-- عنوان اليوم المختار -->
+                <div class="flex items-center justify-between px-1">
+                    <div>
+                        <h2 id="selected-day-title" class="text-base font-extrabold text-plum-900">تكاليف اليوم</h2>
+                        <p id="selected-day-subtitle" class="text-xs text-plum-500"></p>
+                    </div>
+                    <div id="selected-day-badge" class="hidden"></div>
+                </div>
+
+                <!-- قائمة التكاليف الأساسية (أو استدراك الجمعة) -->
+                <div id="daily-tasks-list" class="space-y-3"></div>
+
+                <!-- قسم الاستدراك الشخصي أسفل التكاليف اليومية -->
+                <div id="daily-personal-catchup-wrapper" class="pt-2 space-y-3 hidden">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="text-sm font-extrabold text-plum-800 flex items-center gap-1.5">
+                            <span>🌱</span>
+                            <span>خطوات الاستدراك الشخصي</span>
+                        </h3>
+                        <button onclick="switchTab('catchup')" class="text-xs font-bold text-brand-600 hover:underline">إدارة الاستدراكات</button>
+                    </div>
+                    <div id="daily-personal-catchup-list" class="space-y-2.5"></div>
+                </div>
+
+                <!-- زر التقرير اليومي -->
+                <div class="pt-2">
+                    <button id="btn-open-report" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-plum-700 to-brand-600 text-white font-bold text-sm shadow-soft hover:opacity-95 active:scale-[0.98] transition flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                        <span>نسخ التقرير اليومي</span>
+                    </button>
+                    <p id="report-hint" class="text-center text-[11px] text-plum-400 mt-1.5">أنجزي تكليفاً واحداً على الأقل لتفعيل التقرير اليومي</p>
+                </div>
+
+            </section>
+
+            <!-- ========================================== -->
+            <!-- القسم 2: استدراكي -->
+            <!-- ========================================== -->
+            <section id="tab-catchup" class="tab-section space-y-4 hidden animate-fade-in">
+                <div class="rounded-[1.75rem] bg-gradient-to-l from-sage-600 to-teal-600 text-white p-5 shadow-card">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold flex items-center gap-2">
+                                <span>🌱</span>
+                                <span>خطواتي نحو الاستدراك</span>
+                            </h2>
+                            <p class="text-xs text-white/90 mt-1 leading-relaxed">
+                                قسمكِ الخاص لتفكيك التراكمات السابقة إلى خطوات يومية يسيرة. لا تضغطي على نفسكِ، فالاستمرارية أحب وأجدى.
+                            </p>
+                        </div>
+                        <button id="btn-add-catchup" class="shrink-0 bg-white text-sage-700 hover:bg-sage-50 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                            + إضافة استدراك
+                        </button>
+                    </div>
+                </div>
+
+                <!-- قائمة الاستدراكات الشخصية -->
+                <div id="catchup-items-list" class="space-y-3"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- القسم 3: دفتر فوائدي -->
+            <!-- ========================================== -->
+            <section id="tab-notes" class="tab-section space-y-4 hidden animate-fade-in">
+                <div class="rounded-[1.75rem] bg-gradient-to-l from-brand-500 to-plum-600 text-white p-5 shadow-card">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold flex items-center gap-2">
+                                <span>📔</span>
+                                <span>دفتر فوائدي</span>
+                            </h2>
+                            <p class="text-xs text-white/90 mt-1 leading-relaxed">
+                                قيدِ العلم بالكتابة، فما يُدوَّن يبقى أثره في القلب والعمل. فوائدكِ شخصية ولا تظهر في التقرير اليومي.
+                            </p>
+                        </div>
+                        <button id="btn-add-note-direct" class="shrink-0 bg-white text-brand-700 hover:bg-brand-50 font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                            + فائدة جديدة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- البحث والتصفية -->
+                <div class="bg-white rounded-[1.5rem] p-3 shadow-soft border border-plum-100 space-y-2.5">
+                    <div class="relative">
+                        <input type="text" id="notes-search-input" placeholder="ابحثي داخل فوائدكِ..."
+                            class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm text-plum-900">
+                        <svg class="w-4 h-4 text-plum-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <div id="notes-filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+                </div>
+
+                <!-- قائمة الفوائد -->
+                <div id="notes-list" class="space-y-3"></div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- القسم 4: إنجازاتي -->
+            <!-- ========================================== -->
+            <section id="tab-achievements" class="tab-section space-y-4 hidden animate-fade-in">
+                <!-- بطاقة المستوى والنبتة النامية -->
+                <div class="rounded-[1.75rem] bg-gradient-to-br from-plum-800 via-plum-700 to-brand-600 text-white p-5 shadow-card text-center relative overflow-hidden">
+                    <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-white/15 border border-gold-300/40 flex items-center justify-center shadow-gold animate-float">
+                        <span id="ach-plant-icon" class="text-4xl">🌱</span>
+                    </div>
+                    <h2 id="ach-level-name" class="text-xl font-extrabold text-gold-200">بداية مباركة</h2>
+                    <p id="ach-xp-total" class="text-sm font-bold text-white/95 mt-0.5">0 نقطة إنجاز (XP)</p>
+                    <div class="mt-4 max-w-xs mx-auto">
+                        <div class="flex justify-between text-[11px] text-white/80 mb-1">
+                            <span id="ach-next-level-label">المستوى التالي</span>
+                            <span id="ach-next-level-xp"></span>
+                        </div>
+                        <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+                            <div id="ach-level-bar" class="progress-bar-fill h-full rounded-full bg-gradient-to-l from-gold-300 to-amber-200" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-white/75 mt-3">النقاط والأوسمة مؤشرات لمتابعة خطتكِ، وليست تقييماً للأجر أو الإيمان.</p>
+                </div>
+
+                <!-- بطاقات الأرقام الرئيسية -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="bg-white rounded-2xl p-3.5 shadow-soft border border-plum-100 text-center">
+                        <div class="text-2xl mb-1">🏆</div>
+                        <div id="stat-completed-days" class="text-xl font-extrabold text-plum-900">0</div>
+                        <div class="text-[11px] text-plum-500 font-medium">أيام مكتملة</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 shadow-soft border border-plum-100 text-center">
+                        <div class="text-2xl mb-1">💎</div>
+                        <div id="stat-weekly-badges" class="text-xl font-extrabold text-plum-900">0</div>
+                        <div class="text-[11px] text-plum-500 font-medium">أوسمة أسبوعية</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 shadow-soft border border-plum-100 text-center">
+                        <div class="text-2xl mb-1">🏅</div>
+                        <div id="stat-completed-catchups" class="text-xl font-extrabold text-plum-900">0</div>
+                        <div class="text-[11px] text-plum-500 font-medium">استدراكات منتهية</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 shadow-soft border border-plum-100 text-center">
+                        <div class="text-2xl mb-1">📊</div>
+                        <div id="stat-week-pct" class="text-xl font-extrabold text-sage-600">0%</div>
+                        <div class="text-[11px] text-plum-500 font-medium">إنجاز الأسبوع</div>
+                    </div>
+                </div>
+
+                <!-- تفصيل إنجازات الأسبوع الجاري -->
+                <div class="bg-white rounded-[1.5rem] p-4 shadow-soft border border-plum-100">
+                    <h3 class="text-sm font-extrabold text-plum-900 mb-3 flex items-center gap-1.5">
+                        <span>📅</span>
+                        <span>إنجازاتكِ خلال الأسبوع الجاري</span>
+                    </h3>
+                    <div id="ach-week-breakdown" class="space-y-3"></div>
+                </div>
+
+                <!-- تقدم الاستدراكات الشخصية -->
+                <div class="bg-white rounded-[1.5rem] p-4 shadow-soft border border-plum-100">
+                    <h3 class="text-sm font-extrabold text-plum-900 mb-3 flex items-center gap-1.5">
+                        <span>🌸</span>
+                        <span>تقدم الاستدراكات الشخصية</span>
+                    </h3>
+                    <div id="ach-catchup-progress" class="space-y-2.5"></div>
+                </div>
+
+                <!-- سجل الأوسمة والإنجازات -->
+                <div class="bg-white rounded-[1.5rem] p-4 shadow-soft border border-plum-100">
+                    <h3 class="text-sm font-extrabold text-plum-900 mb-3 flex items-center gap-1.5">
+                        <span>🌟</span>
+                        <span>أوسمتكِ المكتسبة</span>
+                    </h3>
+                    <div id="ach-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+
+                <!-- تنبيه الخصوصية -->
+                <div class="rounded-2xl bg-plum-50/80 border border-plum-100 p-3.5 text-center text-xs text-plum-600 leading-relaxed">
+                    يتم حفظ تقدمكِ على الجهاز والمتصفح الحاليين. استعملي المتصفح نفسه دائماً، واحتفظي بنسخة احتياطية من إنجازاتكِ.
+                </div>
+            </section>
+
+        </main>
+
+        <!-- شريط التنقل السفلي -->
+        <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 glass border-t border-plum-100/90 shadow-[0_-4px_20px_rgba(117,68,131,0.06)]">
+            <div class="max-w-2xl mx-auto grid grid-cols-4 px-2 py-1.5">
+                <button data-tab="tasks" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-brand-600 bg-brand-50/80">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <span class="text-[11px] font-bold">تكاليفي</span>
+                </button>
+                <button data-tab="catchup" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-plum-500">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span class="text-[11px] font-bold">استدراكي</span>
+                </button>
+                <button data-tab="notes" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-plum-500">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    <span class="text-[11px] font-bold">دفتر فوائدي</span>
+                </button>
+                <button data-tab="achievements" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition text-plum-500">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V4H7v8zm-3-6h3v2a3 3 0 01-3-3V6zm16 0h-3v2a3 3 0 003-3V6z"/></svg>
+                    <span class="text-[11px] font-bold">إنجازاتي</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- النوافذ المنبثقة (Modals) -->
+    <!-- ========================================== -->
+
+    <!-- نافذة إضافة / تعديل استدراك شخصي -->
+    <div id="modal-catchup" class="fixed inset-0 z-50 bg-plum-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="w-full max-w-md bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-card p-5 max-h-[90vh] overflow-y-auto animate-pop-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="modal-catchup-title" class="text-base font-extrabold text-plum-900">إضافة استدراك شخصي</h3>
+                <button onclick="closeModal('modal-catchup')" class="w-8 h-8 rounded-full bg-plum-50 text-plum-600 flex items-center justify-center hover:bg-plum-100">✕</button>
+            </div>
+            <form id="form-catchup" class="space-y-3.5">
+                <input type="hidden" id="catchup-edit-id">
+                <div>
+                    <label class="block text-xs font-bold text-plum-700 mb-1">نوع التكليف</label>
+                    <select id="catchup-type" class="w-full px-3.5 py-2.5 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm">
+                        <option value="khatma">الختمة</option>
+                        <option value="tadarus">تدارس آية</option>
+                        <option value="reading">القراءة المنزلية</option>
+                        <option value="listening">السماع المنزلي</option>
+                        <option value="moasasi">المؤسسي</option>
+                        <option value="other">تكليف آخر</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-plum-700 mb-1">اسم المادة أو وصف التكليف</label>
+                    <input type="text" id="catchup-name" required placeholder="مثال: سورة طه"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm">
+                </div>
+                <div id="catchup-unit-amount-group" class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-plum-700 mb-1">الوحدة</label>
+                        <select id="catchup-unit" class="w-full px-3 py-2.5 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm">
+                            <option value="minutes">دقائق</option>
+                            <option value="hours">ساعات</option>
+                            <option value="pages">صفحات</option>
+                            <option value="ayahs">آيات</option>
+                            <option value="tasks">عدد المهام</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-700 mb-1">المقدار المتبقي</label>
+                        <input type="number" id="catchup-total" min="0.5" step="0.5" required placeholder="مثال: 5"
+                            class="w-full px-3 py-2.5 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm">
+                    </div>
+                </div>
+                <div id="catchup-daily-group">
+                    <label class="block text-xs font-bold text-plum-700 mb-1">مقدار الاستدراك اليومي</label>
+                    <div id="catchup-daily-presets" class="flex flex-wrap gap-1.5 mb-2"></div>
+                    <input type="number" id="catchup-daily" min="0.5" step="0.5" placeholder="مقدار مخصص"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm">
+                    <p id="catchup-estimate-text" class="text-xs font-bold text-sage-600 mt-1.5"></p>
+                </div>
+                <div id="catchup-moasasi-notice" class="hidden rounded-xl bg-brand-50 border border-brand-100 p-3 text-xs text-plum-700 leading-relaxed">
+                    جلسة المؤسسي لا تُوزّع على عدة أيام لأن إتاحة المحتوى محدودة. سيُسجل هذا الاستدراك كتكليف كامل للتعويض، وتؤكدين إنجازه بعد إتمام السماع وإرسال رؤوس الأقلام على البوت.
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-l from-sage-600 to-teal-600 text-white font-bold text-sm shadow-soft hover:opacity-95 transition">حفظ الاستدراك</button>
+                    <button type="button" onclick="closeModal('modal-catchup')" class="px-5 py-3 rounded-xl bg-plum-50 text-plum-700 font-bold text-sm hover:bg-plum-100 transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل مقدار مخصص للاستدراك اليومي -->
+    <div id="modal-catchup-log" class="fixed inset-0 z-50 bg-plum-900/45 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="w-full max-w-sm bg-white rounded-[1.75rem] shadow-card p-5 animate-pop-in">
+            <h3 class="text-base font-extrabold text-plum-900 mb-1">تسجيل مقدار الاستدراك</h3>
+            <p id="catchup-log-subtitle" class="text-xs text-plum-500 mb-4"></p>
+            <form id="form-catchup-log" class="space-y-3">
+                <input type="hidden" id="catchup-log-id">
+                <input type="number" id="catchup-log-amount" min="0.5" step="0.5" required
+                    class="w-full px-4 py-3 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sage-500 text-center text-lg font-bold text-plum-900">
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm">تأكيد الإنجاز</button>
+                    <button type="button" onclick="closeModal('modal-catchup-log')" class="px-4 py-2.5 rounded-xl bg-plum-50 text-plum-700 font-bold text-sm">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تدوين / تعديل فائدة -->
+    <div id="modal-note" class="fixed inset-0 z-50 bg-plum-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="w-full max-w-md bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-card p-5 animate-pop-in">
+            <div class="flex items-center justify-between mb-3">
+                <h3 id="modal-note-title" class="text-base font-extrabold text-plum-900">تدوين فائدة</h3>
+                <button onclick="closeModal('modal-note')" class="w-8 h-8 rounded-full bg-plum-50 text-plum-600 flex items-center justify-center">✕</button>
+            </div>
+            <form id="form-note" class="space-y-3">
+                <input type="hidden" id="note-edit-id">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-plum-700 mb-1">نوع التكليف</label>
+                        <select id="note-type" class="w-full px-3 py-2 rounded-xl border border-plum-200 bg-plum-50/40 text-xs font-medium">
+                            <option value="الختمة">الختمة</option>
+                            <option value="تدارس آية">تدارس آية</option>
+                            <option value="القراءة المنزلية">القراءة المنزلية</option>
+                            <option value="السماع المنزلي">السماع المنزلي</option>
+                            <option value="حضور الورشة">حضور الورشة</option>
+                            <option value="الاستدراك">الاستدراك</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-plum-700 mb-1">اسم المادة (اختياري)</label>
+                        <input type="text" id="note-subject" placeholder="مثال: سورة طه"
+                            class="w-full px-3 py-2 rounded-xl border border-plum-200 bg-plum-50/40 text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-plum-700 mb-1">الفائدة المستخلصة</label>
+                    <textarea id="note-text" rows="4" required placeholder="اكتبي الفائدة أو المعنى الذي استوقف قلبكِ..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-plum-200 bg-plum-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm leading-relaxed resize-none"></textarea>
+                </div>
+                <div class="flex gap-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-l from-brand-500 to-plum-600 text-white font-bold text-sm">حفظ الفائدة</button>
+                    <button type="button" onclick="closeModal('modal-note')" class="px-5 py-3 rounded-xl bg-plum-50 text-plum-700 font-bold text-sm">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة التقرير اليومي -->
+    <div id="modal-report" class="fixed inset-0 z-50 bg-plum-900/45 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="w-full max-w-md bg-white rounded-[2rem] shadow-card p-5 animate-pop-in">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-extrabold text-plum-900 flex items-center gap-1.5">
+                    <span>🌷</span>
+                    <span>معاينة التقرير اليومي</span>
+                </h3>
+                <button onclick="closeModal('modal-report')" class="w-8 h-8 rounded-full bg-plum-50 text-plum-600 flex items-center justify-center">✕</button>
+            </div>
+            <textarea id="report-preview-text" readonly rows="10"
+                class="w-full p-3.5 rounded-2xl border border-plum-200 bg-plum-50/50 text-sm text-plum-900 leading-relaxed focus:outline-none resize-none font-medium"></textarea>
+            <div class="mt-3 flex flex-col gap-2">
+                <button id="btn-copy-report" class="w-full py-3 rounded-xl bg-gradient-to-l from-brand-500 to-plum-600 text-white font-bold text-sm shadow-soft hover:opacity-95 transition">
+                    نسخ التقرير إلى الحافظة
+                </button>
+                <p class="text-[11px] text-center text-plum-400">
+                    بعد النسخ، افتحي تلغرام بنفسكِ واختاري المجموعة المناسبة والصقي الرسالة.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإعدادات والنسخ الاحتياطي -->
+    <div id="modal-settings" class="fixed inset-0 z-50 bg-plum-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="w-full max-w-md bg-white rounded-t-[2rem] sm:rounded-[2rem] shadow-card p-5 max-h-[90vh] overflow-y-auto animate-pop-in space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-plum-900">الإعدادات والنسخ الاحتياطي</h3>
+                <button onclick="closeModal('modal-settings')" class="w-8 h-8 rounded-full bg-plum-50 text-plum-600 flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- تعديل الاسم -->
+            <div class="bg-plum-50/50 rounded-2xl p-3.5 border border-plum-100">
+                <label class="block text-xs font-bold text-plum-700 mb-1.5">اسم الدارسة</label>
+                <div class="flex gap-2">
+                    <input type="text" id="settings-name-input" maxlength="40"
+                        class="flex-1 px-3 py-2 rounded-xl border border-plum-200 bg-white text-sm text-plum-900">
+                    <button id="btn-save-name" class="px-4 py-2 rounded-xl bg-plum-700 text-white text-xs font-bold">حفظ</button>
+                </div>
+            </div>
+
+            <!-- النسخ الاحتياطي -->
+            <div class="space-y-2">
+                <button id="btn-export-data" class="w-full py-2.5 px-4 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-200 font-bold text-sm flex items-center justify-center gap-2 transition">
+                    <span>⬇️</span>
+                    <span>تصدير نسخة احتياطية (JSON)</span>
+                </button>
+                <label class="w-full py-2.5 px-4 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                    <span>⬆️</span>
+                    <span>استيراد نسخة احتياطية</span>
+                    <input type="file" id="input-import-data" accept="application/json" class="hidden">
+                </label>
+            </div>
+
+            <div class="border-t border-plum-100 pt-3">
+                <button id="btn-reset-app" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                    إعادة ضبط بيانات هذا التطبيق فقط
+                </button>
+            </div>
+
+            <p class="text-[11px] text-center text-plum-400 leading-relaxed">
+                يتم حفظ تقدمكِ على الجهاز والمتصفح الحاليين. استعملي المتصفح نفسه دائماً، واحتفظي بنسخة احتياطية من إنجازاتكِ.
+            </p>
+        </div>
+    </div>
+
+    <!-- نافذة التأكيد المخصصة (بدلاً من confirm) -->
+    <div id="modal-confirm" class="fixed inset-0 z-[110] bg-plum-900/50 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="w-full max-w-xs bg-white rounded-[1.75rem] shadow-card p-5 text-center animate-pop-in">
+            <div class="text-3xl mb-2">🌷</div>
+            <h3 id="confirm-title" class="text-base font-extrabold text-plum-900 mb-1.5">تأكيد</h3>
+            <p id="confirm-message" class="text-xs text-plum-600 leading-relaxed mb-4"></p>
+            <div class="flex gap-2">
+                <button id="confirm-yes" class="flex-1 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs">نعم، متأكدة</button>
+                <button id="confirm-no" class="flex-1 py-2.5 rounded-xl bg-plum-50 text-plum-700 font-bold text-xs">تراجع</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           تطبيق: رحلتي مع دبلومة العلم والعمل
+           مفتاح التخزين الفريد لتفادي التعارض مع أي تطبيق آخر على GitHub Pages
+           ========================================================================= */
+        const STORAGE_KEY = 'diploma_ilm_amal_journey_v1';
+
+        // الرسائل التحفيزية المتجددة
+        const MOTIVATIONAL_QUOTES = [
+            'قليل دائم خير من كثير منقطع.',
+            'لا تستصغري إنجاز اليوم.',
+            'مرحباً بعودتكِ، كل خطوة لها قيمتها.',
+            'لا تنظري إلى كثرة ما تبقى، بل إلى جمال ما أنجزتِ.',
+            'بارك الله في همتكِ، واصلي على مهل وثبات.',
+            'يمكنكِ دائماً أن تبدئي من جديد.',
+            'خطوة صغيرة اليوم تقربكِ من هدفكِ.',
+            'لا تجعلي تراكم الأمس يمنعكِ من إنجاز اليوم.',
+            'كل تكليف تتممينه يخفف عنكِ عبئاً ويمنحكِ انطلاقة جديدة.',
+            'استعيني بالله وواصلي، فالرحلة ليست سباقاً.'
+        ];
+
+        // تعريف المستويات
+        const LEVELS = [
+            { name: 'بداية مباركة', minXp: 0, icon: '🌱' },
+            { name: 'غرسة نامية', minXp: 150, icon: '🌿' },
+            { name: 'خطوات ثابتة', minXp: 400, icon: '🌷' },
+            { name: 'همة متجددة', minXp: 800, icon: '🌸' },
+            { name: 'رحلة مثمرة', minXp: 1400, icon: '🌳' },
+            { name: 'ثمار الاستمرار', minXp: 2200, icon: '👑' }
+        ];
+
+        // أسماء الأيام بالعربية (السبت = 0 ... الجمعة = 6)
+        const AR_DAYS_SHORT = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+        const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+        // تعريف التكاليف الأساسية والخاصة
+        const TASK_DEFS = {
+            khatma: { id: 'khatma', name: 'الختمة', desc: 'صفحة أو عشر آيات أو قدر المستطاع', icon: '📖', xp: 10, allowNote: true, reportLabel: 'ختمة' },
+            tadarus: { id: 'tadarus', name: 'تدارس آية', desc: 'عملها أو تعاهدها', icon: '📜', xp: 10, allowNote: true, reportLabel: 'تدارس آية' },
+            reading: { id: 'reading', name: 'القراءة المنزلية', desc: '15 دقيقة كحد أدنى', icon: '📚', xp: 10, allowNote: true, hasTimer: true, timerSec: 15 * 60, reportLabel: 'قراءة منزلية' },
+            listening: { id: 'listening', name: 'السماع المنزلي', desc: 'نصف ساعة', icon: '🎧', xp: 10, allowNote: true, hasTimer: true, timerSec: 30 * 60, reportLabel: 'سماع منزلي' },
+            workshop: { id: 'workshop', name: 'حضور الورشة', desc: 'تم حضور الورشة', icon: '🎓', xp: 15, allowNote: true, reportLabel: 'حضور الورشة' },
+            moasasi: { id: 'moasasi', name: 'المؤسسي', desc: 'أتممت السماع وأرسلت رؤوس الأقلام على البوت', icon: '🏛️', xp: 30, allowNote: false, reportLabel: 'المؤسسي', durationNote: '4 ساعات خلال اليوم المحدد' }
+        };
+
+        // أمثلة إرشادية للاستدراك
+        const CATCHUP_PLACEHOLDERS = {
+            khatma: 'مثال: سورة طه',
+            tadarus: 'مثال: آية من سورة البقرة',
+            reading: 'مثال: مقال بالوحي نحيا',
+            listening: 'مثال: غاليات',
+            moasasi: 'مثال: مؤسسي الأسبوع الثاني',
+            other: 'اكتبي وصف التكليف...'
+        };
+
+        const CATCHUP_TYPE_LABELS = {
+            khatma: 'الختمة',
+            tadarus: 'تدارس آية',
+            reading: 'القراءة المنزلية',
+            listening: 'السماع المنزلي',
+            moasasi: 'المؤسسي',
+            other: 'تكليف آخر'
+        };
+
+        const UNIT_LABELS = {
+            minutes: 'دقيقة',
+            hours: 'ساعة',
+            pages: 'صفحة',
+            ayahs: 'آية',
+            tasks: 'مهمة'
+        };
+
+        // الحالة الافتراضية
+        function getDefaultState() {
+            return {
+                userName: '',
+                fontScale: 1,
+                // dailyRecords: { 'YYYY-MM-DD': { taskId: { completedAt: 'YYYY-MM-DD', timestamp: number } } }
+                dailyRecords: {},
+                // catchups: [ { id, type, name, unit, total, done, dailyAmount, paused, createdAt, completedAt, logs: [{id, date, amount}] } ]
+                catchups: [],
+                // notes: [ { id, date, type, subject, text, createdAt } ]
+                notes: [],
+                // timers: { 'reading': { durationSec, remainingSec, running, endTime }, 'listening': {...} }
+                timers: {
+                    reading: { durationSec: 900, remainingSec: 900, running: false, endTime: null },
+                    listening: { durationSec: 1800, remainingSec: 1800, running: false, endTime: null }
+                },
+                activeQuoteIndex: Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)
+            };
+        }
+
+        let state = loadState();
+        let todayStr = formatDateKey(new Date());
+        let selectedDateStr = todayStr;
+        let currentWeekStart = getSaturdayOfWeek(new Date());
+        let currentNotesFilter = 'الكل';
+        let timerInterval = null;
+        let confirmCallback = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return getDefaultState();
+                const parsed = JSON.parse(raw);
+                const def = getDefaultState();
+                return {
+                    ...def,
+                    ...parsed,
+                    timers: { ...def.timers, ...(parsed.timers || {}) }
+                };
+            } catch (e) {
+                console.error('Error loading state:', e);
+                return getDefaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Error saving state:', e);
+                showToast('تنبيه: تعذر حفظ البيانات محلياً.', 'error');
+            }
+        }
+
+        /* =========================================================================
+           أدوات التواريخ الديناميكية (الأسبوع يبدأ السبت وينتهي الجمعة)
+           ========================================================================= */
+        function formatDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseDateKey(str) {
+            const [y, m, d] = str.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        // JS getDay(): الأحد=0, الاثنين=1, ..., الجمعة=5, السبت=6
+        // نريد: السبت=0, الأحد=1, ..., الخميس=5, الجمعة=6
+        function getCustomDayIndex(date) {
+            return (date.getDay() + 1) % 7;
+        }
+
+        function getSaturdayOfWeek(date) {
+            const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+            const diff = getCustomDayIndex(d);
+            d.setDate(d.getDate() - diff);
+            return d;
+        }
+
+        function getWeekDates(saturdayDate) {
+            const dates = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(saturdayDate);
+                d.setDate(d.getDate() + i);
+                dates.push(d);
+            }
+            return dates;
+        }
+
+        function formatArabicDate(dateStr) {
+            const d = parseDateKey(dateStr);
+            const dayName = AR_DAYS_SHORT[getCustomDayIndex(d)];
+            return `${dayName} ${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+        }
+
+        // التكاليف المطلوبة ليوم معين حسب الجدول
+        function getRequiredTasksForDate(dateStr) {
+            const d = parseDateKey(dateStr);
+            const idx = getCustomDayIndex(d); // 0=السبت, 1=الأحد, 2=الاثنين, 3=الثلاثاء, 4=الأربعاء, 5=الخميس, 6=الجمعة
+            if (idx === 6) return []; // الجمعة راحة واستدراك
+            const list = ['khatma', 'tadarus', 'reading', 'listening'];
+            if (idx === 0 || idx === 3) list.push('moasasi'); // السبت والثلاثاء
+            if (idx === 2 || idx === 5) list.push('workshop'); // الاثنين والخميس
+            return list;
+        }
+
+        function isTaskCompleted(dateStr, taskId) {
+            return Boolean(state.dailyRecords[dateStr] && state.dailyRecords[dateStr][taskId]);
+        }
+
+        function isDayFullyCompleted(dateStr) {
+            const req = getRequiredTasksForDate(dateStr);
+            if (req.length === 0) return false;
+            return req.every(tid => isTaskCompleted(dateStr, tid));
+        }
+
+        function isWeekFullyCompleted(saturdayDate) {
+            const dates = getWeekDates(saturdayDate).slice(0, 6); // السبت إلى الخميس
+            return dates.every(d => isDayFullyCompleted(formatDateKey(d)));
+        }
+
+        /* =========================================================================
+           حساب النقاط (XP) والأوسمة من السجلات الفعلية (دون تكرار أو خصم)
+           ========================================================================= */
+        function calculateStats() {
+            let totalXp = 0;
+            let completedDaysCount = 0;
+            const completedWeeksSet = new Set();
+
+            // نقاط التكاليف اليومية والأيام المكتملة
+            for (const [dateStr, tasksObj] of Object.entries(state.dailyRecords)) {
+                const req = getRequiredTasksForDate(dateStr);
+                if (req.length === 0) continue;
+                let doneCount = 0;
+                req.forEach(tid => {
+                    if (tasksObj[tid]) {
+                        totalXp += (TASK_DEFS[tid]?.xp || 10);
+                        doneCount++;
+                    }
+                });
+                if (doneCount === req.length && req.length > 0) {
+                    totalXp += 20; // مكافأة إتمام اليوم
+                    completedDaysCount++;
+                    const satKey = formatDateKey(getSaturdayOfWeek(parseDateKey(dateStr)));
+                    completedWeeksSet.add(satKey);
+                }
+            }
+
+            // حساب الأسابيع المكتملة فعلياً
+            let weeklyBadgesCount = 0;
+            completedWeeksSet.forEach(satKey => {
+                if (isWeekFullyCompleted(parseDateKey(satKey))) {
+                    weeklyBadgesCount++;
+                    totalXp += 50; // مكافأة الأسبوع
+                }
+            });
+
+            // نقاط الاستدراك الشخصي
+            let completedCatchupsCount = 0;
+            let catchupLogsCount = 0;
+            state.catchups.forEach(c => {
+                const logs = c.logs || [];
+                catchupLogsCount += logs.length;
+                totalXp += logs.length * 15;
+                if (c.done >= c.total) {
+                    completedCatchupsCount++;
+                    totalXp += 50;
+                }
+            });
+
+            // تحديد المستوى
+            let levelObj = LEVELS[0];
+            let nextLevelObj = LEVELS[1];
+            for (let i = 0; i < LEVELS.length; i++) {
+                if (totalXp >= LEVELS[i].minXp) {
+                    levelObj = LEVELS[i];
+                    nextLevelObj = LEVELS[i + 1] || null;
+                }
+            }
+
+            // حساب نسبة الأسبوع الجاري (الذي يحتوي selectedDate أو اليوم)
+            const weekDates = getWeekDates(currentWeekStart).slice(0, 6);
+            let weekReqTotal = 0;
+            let weekDoneTotal = 0;
+            const weekTaskCounts = { khatma: 0, tadarus: 0, reading: 0, listening: 0, workshop: 0, moasasi: 0 };
+            weekDates.forEach(d => {
+                const dk = formatDateKey(d);
+                const req = getRequiredTasksForDate(dk);
+                weekReqTotal += req.length;
+                req.forEach(tid => {
+                    if (isTaskCompleted(dk, tid)) {
+                        weekDoneTotal++;
+                        weekTaskCounts[tid] = (weekTaskCounts[tid] || 0) + 1;
+                    }
+                });
+            });
+            const weekPct = weekReqTotal > 0 ? Math.round((weekDoneTotal / weekReqTotal) * 100) : 0;
+
+            return {
+                totalXp,
+                completedDaysCount,
+                weeklyBadgesCount,
+                completedCatchupsCount,
+                catchupLogsCount,
+                levelObj,
+                nextLevelObj,
+                weekPct,
+                weekTaskCounts,
+                weekDoneTotal,
+                weekReqTotal
+            };
+        }
+
+        /* =========================================================================
+           نظام المؤقتات (يحفظ التوقيت المرجعي Date.now() ويعمل بالخلفية)
+           ========================================================================= */
+        function formatSeconds(sec) {
+            const s = Math.max(0, Math.ceil(sec));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        }
+
+        function syncTimersOnTick() {
+            let changed = false;
+            ['reading', 'listening'].forEach(tid => {
+                const t = state.timers[tid];
+                if (t && t.running && t.endTime) {
+                    const left = (t.endTime - Date.now()) / 1000;
+                    if (left <= 0) {
+                        t.remainingSec = 0;
+                        t.running = false;
+                        t.endTime = null;
+                        changed = true;
+                        showToast(`انتهى مؤقت ${TASK_DEFS[tid].name} 🌸 يمكنكِ الآن تأكيد الإنجاز بنفسكِ`, 'gold');
+                    } else {
+                        t.remainingSec = left;
+                    }
+                    const el = document.getElementById(`timer-display-${tid}`);
+                    if (el) el.textContent = formatSeconds(t.remainingSec);
+                }
+            });
+            if (changed) {
+                saveState();
+                renderDailyTasks();
+            }
+        }
+
+        function toggleTimer(tid) {
+            const t = state.timers[tid];
+            if (!t) return;
+            if (t.running) {
+                // إيقاف مؤقت
+                t.remainingSec = Math.max(0, (t.endTime - Date.now()) / 1000);
+                t.running = false;
+                t.endTime = null;
+            } else {
+                // بدء أو استئناف
+                if (t.remainingSec <= 0) t.remainingSec = t.durationSec;
+                t.running = true;
+                t.endTime = Date.now() + t.remainingSec * 1000;
+            }
+            saveState();
+            renderDailyTasks();
+        }
+
+        function resetTimer(tid) {
+            const t = state.timers[tid];
+            if (!t) return;
+            t.running = false;
+            t.endTime = null;
+            t.remainingSec = t.durationSec;
+            saveState();
+            renderDailyTasks();
+        }
+
+        /* =========================================================================
+           واجهة الإشعارات والاحتفال البصري (دون صوت)
+           ========================================================================= */
+        function showToast(message, type = 'default') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const colors = {
+                default: 'bg-plum-800 text-white border-plum-700',
+                success: 'bg-sage-600 text-white border-sage-500',
+                gold: 'bg-gradient-to-l from-amber-500 to-gold-600 text-white border-amber-400',
+                error: 'bg-rose-600 text-white border-rose-500'
+            };
+            el.className = `pointer-events-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold shadow-card border text-center animate-pop-in ${colors[type] || colors.default}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                el.style.transition = 'all 0.3s ease';
+                setTimeout(() => el.remove(), 300);
+            }, 3400);
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const particles = [];
+            const palette = ['#df4a82', '#f1b03c', '#8c5a9c', '#3ea06b', '#f5a9c5', '#fae2a8'];
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: -Math.random() * 8 - 3,
+                    size: Math.random() * 6 + 4,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    rot: Math.random() * Math.PI
+                });
+            }
+            let frame = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.25;
+                    p.rot += 0.08;
+                    p.alpha -= 0.014;
+                    if (p.alpha <= 0) return;
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                });
+                frame++;
+                if (frame < 85) requestAnimationFrame(draw);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            draw();
+        }
+
+        function showConfirm(title, message, onYes) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onYes;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        /* =========================================================================
+           تبديل الأقسام الأربعة
+           ========================================================================= */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('text-brand-600', 'bg-brand-50/80');
+                    btn.classList.remove('text-plum-500');
+                } else {
+                    btn.classList.remove('text-brand-600', 'bg-brand-50/80');
+                    btn.classList.add('text-plum-500');
+                }
+            });
+
+            if (tabId === 'tasks') renderAllTasksView();
+            if (tabId === 'catchup') renderCatchupTab();
+            if (tabId === 'notes') renderNotesTab();
+            if (tabId === 'achievements') renderAchievementsTab();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================================
+           عرض لوحة القيادة والتقويم وتكاليف اليوم
+           ========================================================================= */
+        function renderAllTasksView() {
+            renderDashboard();
+            renderWeekCalendar();
+            renderDailyTasks();
+            renderDailyPersonalCatchups();
+            updateReportButtonState();
+        }
+
+        // اختيار عبارة مختلفة لكل يوم حسب التاريخ المحلي
+        function renderDailyQuote() {
+            const now = new Date();
+            const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+            const quoteIndex = ((dayIndex % MOTIVATIONAL_QUOTES.length) + MOTIVATIONAL_QUOTES.length) % MOTIVATIONAL_QUOTES.length;
+            const quoteEl = document.getElementById('dashboard-quote');
+            const quote = MOTIVATIONAL_QUOTES[quoteIndex];
+            if (quoteEl.textContent !== quote) quoteEl.textContent = quote;
+        }
+
+        function renderDashboard() {
+            const stats = calculateStats();
+            const greetingEl = document.getElementById('dashboard-greeting');
+            greetingEl.textContent = `أهلاً بكِ يا ${state.userName || 'غالية'} 🌷`;
+            renderDailyQuote();
+            document.getElementById('dashboard-xp').textContent = `${stats.totalXp} XP`;
+            document.getElementById('dashboard-level').textContent = stats.levelObj.name;
+
+            const req = getRequiredTasksForDate(selectedDateStr);
+            const labelEl = document.getElementById('dashboard-progress-label');
+            const pctEl = document.getElementById('dashboard-progress-pct');
+            const barEl = document.getElementById('dashboard-progress-bar');
+
+            if (req.length === 0) {
+                // الجمعة
+                labelEl.textContent = 'الجمعة: يوم الراحة والاستدراك';
+                pctEl.textContent = '🌸';
+                barEl.style.width = '100%';
+            } else {
+                const done = req.filter(tid => isTaskCompleted(selectedDateStr, tid)).length;
+                const pct = Math.round((done / req.length) * 100);
+                labelEl.textContent = `إنجاز ${AR_DAYS_SHORT[getCustomDayIndex(parseDateKey(selectedDateStr))]}: ${done} من ${req.length}`;
+                pctEl.textContent = `${pct}%`;
+                barEl.style.width = `${pct}%`;
+            }
+        }
+
+        function renderWeekCalendar() {
+            const weekDates = getWeekDates(currentWeekStart);
+            const first = weekDates[0];
+            const last = weekDates[6];
+            const monthLabel = first.getMonth() === last.getMonth()
+                ? `${AR_MONTHS[first.getMonth()]} ${first.getFullYear()}`
+                : `${AR_MONTHS[first.getMonth()]} - ${AR_MONTHS[last.getMonth()]}`;
+            document.getElementById('calendar-month-label').textContent = monthLabel;
+
+            const grid = document.getElementById('week-days-grid');
+            grid.innerHTML = '';
+
+            weekDates.forEach((d, idx) => {
+                const dk = formatDateKey(d);
+                const isSelected = dk === selectedDateStr;
+                const isToday = dk === todayStr;
+                const req = getRequiredTasksForDate(dk);
+                const doneCount = req.filter(tid => isTaskCompleted(dk, tid)).length;
+                const isComplete = req.length > 0 && doneCount === req.length;
+                const isPartial = req.length > 0 && doneCount > 0 && doneCount < req.length;
+
+                let indicator = '<span class="w-1.5 h-1.5 rounded-full bg-plum-100"></span>';
+                if (idx === 6) indicator = '<span class="text-[10px]">🌸</span>';
+                else if (isComplete) indicator = '<span class="text-[10px]">🏆</span>';
+                else if (isPartial) indicator = '<span class="text-[10px]">⭐</span>';
+
+                const btn = document.createElement('button');
+                btn.className = `flex flex-col items-center justify-center py-2 px-1 rounded-2xl border transition active:scale-95 ${
+                    isSelected
+                        ? 'bg-gradient-to-b from-plum-700 to-brand-600 text-white border-transparent shadow-sm'
+                        : isToday
+                            ? 'bg-brand-50 text-brand-700 border-brand-200'
+                            : 'bg-plum-50/40 text-plum-700 border-transparent hover:bg-plum-50'
+                }`;
+                btn.innerHTML = `
+                    <span class="text-[10px] font-medium ${isSelected ? 'text-white/90' : 'text-plum-500'}">${AR_DAYS_SHORT[idx].slice(0, 5)}</span>
+                    <span class="text-sm font-extrabold my-0.5">${d.getDate()}</span>
+                    <span class="h-3 flex items-center justify-center">${indicator}</span>
+                `;
+                btn.onclick = () => {
+                    selectedDateStr = dk;
+                    renderAllTasksView();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderDailyTasks() {
+            const d = parseDateKey(selectedDateStr);
+            const dayIdx = getCustomDayIndex(d);
+            const dayName = AR_DAYS_SHORT[dayIdx];
+            document.getElementById('selected-day-title').textContent = dayIdx === 6 ? 'الجمعة — يوم الراحة والاستدراك' : `تكاليف يوم ${dayName}`;
+            document.getElementById('selected-day-subtitle').textContent = formatArabicDate(selectedDateStr);
+
+            const badgeEl = document.getElementById('selected-day-badge');
+            const req = getRequiredTasksForDate(selectedDateStr);
+            if (req.length > 0 && isDayFullyCompleted(selectedDateStr)) {
+                badgeEl.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-100 text-gold-600 border border-gold-200 text-xs font-extrabold';
+                badgeEl.innerHTML = '🏆 يوم مكتمل';
+            } else {
+                badgeEl.className = 'hidden';
+            }
+
+            const listEl = document.getElementById('daily-tasks-list');
+            listEl.innerHTML = '';
+
+            // إذا كان يوم الجمعة: جمع التكاليف غير المنجزة خلال الأسبوع (السبت - الخميس)
+            if (dayIdx === 6) {
+                const sat = getSaturdayOfWeek(d);
+                const weekDays = getWeekDates(sat).slice(0, 6);
+                const pending = [];
+                weekDays.forEach(wd => {
+                    const wdk = formatDateKey(wd);
+                    const wDayName = AR_DAYS_SHORT[getCustomDayIndex(wd)];
+                    getRequiredTasksForDate(wdk).forEach(tid => {
+                        if (!isTaskCompleted(wdk, tid)) {
+                            pending.push({ origDate: wdk, origDayName: wDayName, taskId: tid });
+                        }
+                    });
+                });
+
+                const headerCard = document.createElement('div');
+                headerCard.className = 'rounded-2xl bg-gradient-to-l from-gold-50 to-brand-50 border border-gold-200/80 p-4 text-center';
+                if (pending.length === 0) {
+                    headerCard.innerHTML = `
+                        <div class="text-3xl mb-1.5">💎</div>
+                        <p class="font-extrabold text-plum-900 text-sm">ما شاء الله، أتممتِ تكاليف أسبوعكِ!</p>
+                        <p class="text-xs text-plum-600 mt-1">بارك الله في همتكِ، واستمتعي بيوم راحتكِ.</p>
+                    `;
+                    listEl.appendChild(headerCard);
+                    return;
+                } else {
+                    headerCard.innerHTML = `
+                        <div class="text-2xl mb-1">🌸</div>
+                        <p class="font-extrabold text-plum-900 text-sm">الجمعة فرصة للاستدراك وتجديد الهمة</p>
+                        <p class="text-xs text-plum-600 mt-1">لديكِ ${pending.length} تكاليف من الأسبوع الجاري يمكنكِ استدراكها مباشرة من هنا دون الحاجة لفتح الأيام السابقة.</p>
+                    `;
+                    listEl.appendChild(headerCard);
+
+                    pending.forEach(item => {
+                        const def = TASK_DEFS[item.taskId];
+                        const card = document.createElement('div');
+                        card.className = 'task-card bg-white rounded-[1.5rem] p-4 border border-plum-100 shadow-soft';
+                        card.innerHTML = `
+                            <div class="flex items-start gap-3">
+                                <button onclick="toggleTaskCompletion('${item.origDate}', '${item.taskId}', '${selectedDateStr}')"
+                                    class="shrink-0 w-7 h-7 mt-0.5 rounded-xl border-2 border-plum-300 hover:border-sage-500 flex items-center justify-center transition bg-white">
+                                </button>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-extrabold text-sm text-plum-900 flex items-center gap-1.5">
+                                            <span>${def.icon}</span>
+                                            <span>${def.name}</span>
+                                        </span>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-brand-50 text-brand-700">من ${item.origDayName}</span>
+                                    </div>
+                                    <p class="text-xs text-plum-600 mt-1">${item.taskId === 'moasasi' ? def.desc + ' (تعويضات)' : def.desc}</p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-[11px] font-bold text-gold-600">+${def.xp} XP</span>
+                                        ${def.allowNote ? `<button onclick="openNoteModal('${def.name}', '', '${selectedDateStr}')" class="text-[11px] font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-lg hover:bg-brand-100 transition">تدوين فائدة</button>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        listEl.appendChild(card);
+                    });
+                    return;
+                }
+            }
+
+            // الأيام من السبت إلى الخميس
+            req.forEach(tid => {
+                const def = TASK_DEFS[tid];
+                const done = isTaskCompleted(selectedDateStr, tid);
+                const card = document.createElement('div');
+                card.className = `task-card rounded-[1.5rem] p-4 border shadow-soft ${done ? 'completed' : 'bg-white border-plum-100'}`;
+
+                // قسم المؤقت الاختياري للقراءة والسماع
+                let timerHtml = '';
+                if (def.hasTimer) {
+                    const t = state.timers[tid];
+                    timerHtml = `
+                        <div class="mt-3 pt-2.5 border-t border-plum-100/70 flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs text-plum-500">مؤقت اختياري:</span>
+                                <span id="timer-display-${tid}" class="font-mono font-extrabold text-sm ${t.running ? 'text-brand-600' : 'text-plum-800'} bg-plum-50 px-2 py-0.5 rounded-lg">${formatSeconds(t.remainingSec)}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="toggleTimer('${tid}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${t.running ? 'bg-amber-100 text-amber-800' : 'bg-plum-100 text-plum-800 hover:bg-plum-200'}">
+                                    ${t.running ? 'إيقاف مؤقت' : (t.remainingSec < t.durationSec && t.remainingSec > 0 ? 'استئناف' : 'بدء')}
+                                </button>
+                                <button onclick="resetTimer('${tid}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-plum-50 text-plum-500 hover:bg-plum-100 transition">إعادة</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <button onclick="toggleTaskCompletion('${selectedDateStr}', '${tid}', '${selectedDateStr}')"
+                            aria-label="تأكيد إنجاز ${def.name}"
+                            class="shrink-0 w-7 h-7 mt-0.5 rounded-xl border-2 flex items-center justify-center transition active:scale-90 ${
+                                done
+                                    ? 'bg-sage-500 border-sage-500 text-white shadow-sm'
+                                    : 'bg-white border-plum-300 hover:border-brand-400'
+                            }">
+                            ${done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                        </button>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold text-sm sm:text-base ${done ? 'text-sage-700' : 'text-plum-900'} flex items-center gap-1.5">
+                                    <span>${def.icon}</span>
+                                    <span>${def.name}</span>
+                                </span>
+                                <span class="text-[11px] font-bold ${done ? 'text-sage-600' : 'text-gold-600'} shrink-0">
+                                    ${done ? '🌟 أُنجز' : `+${def.xp} XP`}
+                                </span>
+                            </div>
+                            <p class="text-xs ${done ? 'text-sage-700/85' : 'text-plum-600'} mt-1 leading-relaxed">${def.desc}</p>
+                            ${def.durationNote ? `<p class="text-[11px] text-plum-400 mt-0.5">${def.durationNote}</p>` : ''}
+                            <div class="flex items-center justify-between mt-2.5">
+                                <span class="text-[11px] text-plum-400">${done ? 'بارك الله في همتكِ' : ''}</span>
+                                ${def.allowNote ? `<button onclick="openNoteModal('${def.name}', '', '${selectedDateStr}')" class="text-[11px] font-bold text-brand-600 bg-brand-50 hover:bg-brand-100 px-2.5 py-1 rounded-lg transition">تدوين فائدة</button>` : ''}
+                            </div>
+                            ${timerHtml}
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function toggleTaskCompletion(origDateStr, taskId, completedOnDateStr) {
+            if (!state.dailyRecords[origDateStr]) state.dailyRecords[origDateStr] = {};
+            const wasDone = Boolean(state.dailyRecords[origDateStr][taskId]);
+            const wasDayDone = isDayFullyCompleted(origDateStr);
+            const sat = getSaturdayOfWeek(parseDateKey(origDateStr));
+            const wasWeekDone = isWeekFullyCompleted(sat);
+
+            if (wasDone) {
+                delete state.dailyRecords[origDateStr][taskId];
+                if (Object.keys(state.dailyRecords[origDateStr]).length === 0) {
+                    delete state.dailyRecords[origDateStr];
+                }
+            } else {
+                state.dailyRecords[origDateStr][taskId] = {
+                    completedAt: completedOnDateStr,
+                    timestamp: Date.now()
+                };
+                const nowDayDone = isDayFullyCompleted(origDateStr);
+                const nowWeekDone = isWeekFullyCompleted(sat);
+
+                if (nowWeekDone && !wasWeekDone) {
+                    launchConfetti();
+                    showToast('ما شاء الله! أتممتِ تكاليف الأسبوع كاملة 💎 (+50 XP)', 'gold');
+                } else if (nowDayDone && !wasDayDone) {
+                    launchConfetti();
+                    showToast('رائعة! أتممتِ جميع تكاليف هذا اليوم 🏆 (+20 XP)', 'success');
+                } else {
+                    showToast(`🌟 أحسنتِ! تم إنجاز ${TASK_DEFS[taskId].name}`, 'success');
+                }
+            }
+            saveState();
+            renderAllTasksView();
+        }
+
+        /* =========================================================================
+           الاستدراك الشخصي (البطاقات اليومية + القسم المستقل)
+           ========================================================================= */
+        function renderDailyPersonalCatchups() {
+            const active = state.catchups.filter(c => !c.paused && c.done < c.total);
+            const wrapper = document.getElementById('daily-personal-catchup-wrapper');
+            const list = document.getElementById('daily-personal-catchup-list');
+            if (active.length === 0) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+            wrapper.classList.remove('hidden');
+            list.innerHTML = '';
+
+            active.forEach(c => {
+                const remaining = Math.max(0, c.total - c.done);
+                const isMoasasi = c.type === 'moasasi';
+                const targetToday = isMoasasi ? 1 : Math.min(remaining, c.dailyAmount || remaining);
+                const pct = Math.min(100, Math.round((c.done / c.total) * 100));
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-3.5 border border-sage-200/80 shadow-soft';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sage-50 text-sage-700">${CATCHUP_TYPE_LABELS[c.type] || 'استدراك'}</span>
+                            <h4 class="font-extrabold text-sm text-plum-900 mt-1">${c.name}</h4>
+                        </div>
+                        <span class="text-xs font-bold text-sage-700">${pct}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-plum-50 rounded-full overflow-hidden mb-2">
+                        <div class="progress-bar-fill h-full bg-sage-500 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-[11px] text-plum-500">
+                            ${isMoasasi ? 'تعويض جلسة المؤسسي كاملة' : `مطلوب اليوم: <b>${targetToday} ${UNIT_LABELS[c.unit]}</b> (المتبقي: ${remaining})`}
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            ${!isMoasasi ? `<button onclick="openCatchupLogModal('${c.id}')" class="px-2.5 py-1 rounded-lg bg-plum-50 text-plum-700 text-[11px] font-bold hover:bg-plum-100">مقدار آخر</button>` : ''}
+                            <button onclick="logCatchupProgress('${c.id}', ${targetToday})" class="px-3 py-1 rounded-lg bg-sage-600 text-white text-[11px] font-bold hover:bg-sage-700 transition">
+                                ✓ تم الاستدراك
+                            </button>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function renderCatchupTab() {
+            const list = document.getElementById('catchup-items-list');
+            list.innerHTML = '';
+
+            if (state.catchups.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-white rounded-[1.75rem] p-8 text-center border border-plum-100 shadow-soft">
+                        <div class="text-4xl mb-2">🌿</div>
+                        <h3 class="font-extrabold text-plum-900 text-sm mb-1">لا توجد استدراكات شخصية حالياً</h3>
+                        <p class="text-xs text-plum-500 leading-relaxed mb-4">إذا كان لديكِ تراكم سابق ترغبين بتنظيمه وتفكيكه إلى خطوات يومية، أضيفيه هنا بكل هدوء.</p>
+                        <button onclick="openCatchupModal()" class="px-5 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs shadow-sm">+ إضافة أول استدراك</button>
+                    </div>
+                `;
+                return;
+            }
+
+            state.catchups.forEach(c => {
+                const isMoasasi = c.type === 'moasasi';
+                const remaining = Math.max(0, c.total - c.done);
+                const isFinished = remaining === 0;
+                const pct = Math.min(100, Math.round((c.done / c.total) * 100));
+                const estDays = (!isMoasasi && c.dailyAmount > 0 && remaining > 0) ? Math.ceil(remaining / c.dailyAmount) : 0;
+
+                const card = document.createElement('div');
+                card.className = `rounded-[1.5rem] p-4 border shadow-soft ${isFinished ? 'bg-sage-50 border-sage-200' : c.paused ? 'bg-plum-50/50 border-plum-100 opacity-85' : 'bg-white border-plum-100'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-plum-100 text-plum-700">${CATCHUP_TYPE_LABELS[c.type] || 'تكليف'}</span>
+                                ${isFinished ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-gold-100 text-gold-600">🏅 مكتمل</span>' : ''}
+                                ${c.paused && !isFinished ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-700">متوقف مؤقتاً</span>' : ''}
+                            </div>
+                            <h3 class="font-extrabold text-base text-plum-900 mt-1">${c.name}</h3>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="openCatchupModal('${c.id}')" title="تعديل" class="w-7 h-7 rounded-lg bg-plum-50 text-plum-600 flex items-center justify-center text-xs hover:bg-plum-100">✏️</button>
+                            <button onclick="togglePauseCatchup('${c.id}')" title="${c.paused ? 'استئناف' : 'إيقاف مؤقت'}" class="w-7 h-7 rounded-lg bg-plum-50 text-plum-600 flex items-center justify-center text-xs hover:bg-plum-100">${c.paused ? '▶️' : '⏸️'}</button>
+                            <button onclick="deleteCatchup('${c.id}')" title="حذف" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xs hover:bg-rose-100">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-2.5 bg-plum-100/70 rounded-full overflow-hidden my-2">
+                        <div class="progress-bar-fill h-full rounded-full ${isFinished ? 'bg-gold-400' : 'bg-sage-500'}" style="width:${pct}%"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-plum-600 mb-3">
+                        <span>المُستدرَك: <b>${c.done} ${isMoasasi ? 'مهمة' : UNIT_LABELS[c.unit]}</b></span>
+                        <span>المتبقي: <b>${remaining} ${isMoasasi ? 'مهمة' : UNIT_LABELS[c.unit]}</b></span>
+                    </div>
+
+                    ${!isFinished && !c.paused ? `
+                        <div class="flex items-center justify-between gap-2 flex-wrap pt-2 border-t border-plum-100">
+                            <span class="text-[11px] text-plum-500">
+                                ${isMoasasi ? 'تأكيد بعد السماع وإرسال رؤوس الأقلام' : `المقدار اليومي: ${c.dailyAmount} ${UNIT_LABELS[c.unit]} (≈ ${estDays} يوم)`}
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                ${!isMoasasi ? `<button onclick="openCatchupLogModal('${c.id}')" class="px-2.5 py-1.5 rounded-xl bg-plum-50 text-plum-700 text-xs font-bold">مقدار آخر</button>` : ''}
+                                <button onclick="logCatchupProgress('${c.id}', ${isMoasasi ? 1 : Math.min(remaining, c.dailyAmount)})" class="px-3 py-1.5 rounded-xl bg-sage-600 text-white text-xs font-bold">✓ إنجاز اليوم</button>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${(c.logs && c.logs.length > 0) ? `
+                        <div class="mt-2 pt-2 border-t border-plum-100/70 flex items-center justify-between">
+                            <span class="text-[11px] text-plum-400">آخر سجل: ${c.logs[c.logs.length - 1].amount} ${isMoasasi ? 'مهمة' : UNIT_LABELS[c.unit]}</span>
+                            <button onclick="undoLastCatchupLog('${c.id}')" class="text-[11px] font-bold text-rose-500 hover:underline">تراجع عن آخر تسجيل</button>
+                        </div>
+                    ` : ''}
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function updateCatchupFormUI() {
+            const type = document.getElementById('catchup-type').value;
+            const unit = document.getElementById('catchup-unit').value;
+            const nameInput = document.getElementById('catchup-name');
+            nameInput.placeholder = CATCHUP_PLACEHOLDERS[type] || '';
+
+            const isMoasasi = type === 'moasasi';
+            document.getElementById('catchup-unit-amount-group').classList.toggle('hidden', isMoasasi);
+            document.getElementById('catchup-daily-group').classList.toggle('hidden', isMoasasi);
+            document.getElementById('catchup-moasasi-notice').classList.toggle('hidden', !isMoasasi);
+            document.getElementById('catchup-total').required = !isMoasasi;
+
+            if (!isMoasasi) {
+                const presetsEl = document.getElementById('catchup-daily-presets');
+                presetsEl.innerHTML = '';
+                let presets = [];
+                if (unit === 'minutes') presets = [15, 30, 45, 60];
+                else if (unit === 'hours') presets = [0.5, 1, 1.5, 2];
+                else if (unit === 'ayahs') presets = [5, 10, 15, 20];
+                else if (unit === 'pages') presets = [0.5, 1, 2, 3];
+                else presets = [1, 2, 3];
+
+                presets.forEach(val => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'px-2.5 py-1 rounded-lg bg-plum-50 hover:bg-brand-50 text-plum-700 hover:text-brand-700 text-xs font-bold border border-plum-100 transition';
+                    btn.textContent = `${val} ${UNIT_LABELS[unit]}`;
+                    btn.onclick = () => {
+                        document.getElementById('catchup-daily').value = val;
+                        updateCatchupEstimate();
+                    };
+                    presetsEl.appendChild(btn);
+                });
+                updateCatchupEstimate();
+            }
+        }
+
+        function updateCatchupEstimate() {
+            const total = parseFloat(document.getElementById('catchup-total').value);
+            const daily = parseFloat(document.getElementById('catchup-daily').value);
+            const el = document.getElementById('catchup-estimate-text');
+            if (total > 0 && daily > 0) {
+                const days = Math.ceil(total / daily);
+                el.textContent = `المدة التقديرية: ${days} ${days === 1 ? 'يوم' : days === 2 ? 'يومان' : 'أيام'} من الاستدراك`;
+            } else {
+                el.textContent = '';
+            }
+        }
+
+        function openCatchupModal(editId = '') {
+            document.getElementById('catchup-edit-id').value = editId;
+            if (editId) {
+                const c = state.catchups.find(x => x.id === editId);
+                if (!c) return;
+                document.getElementById('modal-catchup-title').textContent = 'تعديل الاستدراك';
+                document.getElementById('catchup-type').value = c.type;
+                document.getElementById('catchup-name').value = c.name;
+                document.getElementById('catchup-unit').value = c.unit;
+                document.getElementById('catchup-total').value = c.total;
+                document.getElementById('catchup-daily').value = c.dailyAmount;
+            } else {
+                document.getElementById('modal-catchup-title').textContent = 'إضافة استدراك شخصي';
+                document.getElementById('form-catchup').reset();
+                document.getElementById('catchup-type').value = 'listening';
+                document.getElementById('catchup-unit').value = 'minutes';
+            }
+            updateCatchupFormUI();
+            openModal('modal-catchup');
+        }
+
+        function openCatchupLogModal(id) {
+            const c = state.catchups.find(x => x.id === id);
+            if (!c) return;
+            const remaining = Math.max(0, c.total - c.done);
+            document.getElementById('catchup-log-id').value = id;
+            document.getElementById('catchup-log-subtitle').textContent = `${c.name} — المتبقي: ${remaining} ${UNIT_LABELS[c.unit]}`;
+            document.getElementById('catchup-log-amount').value = Math.min(remaining, c.dailyAmount || remaining);
+            document.getElementById('catchup-log-amount').max = remaining;
+            openModal('modal-catchup-log');
+        }
+
+        function logCatchupProgress(id, amount) {
+            const c = state.catchups.find(x => x.id === id);
+            if (!c) return;
+            const remaining = Math.max(0, c.total - c.done);
+            const actual = Math.min(remaining, parseFloat(amount));
+            if (isNaN(actual) || actual <= 0) return;
+
+            c.done = Math.round((c.done + actual) * 100) / 100;
+            if (!c.logs) c.logs = [];
+            c.logs.push({ id: 'lg_' + Date.now(), date: selectedDateStr, amount: actual });
+
+            if (c.done >= c.total) {
+                c.done = c.total;
+                c.completedAt = selectedDateStr;
+                launchConfetti();
+                showToast(`🏅 ما شاء الله! أتممتِ استدراك «${c.name}» بالكامل (+50 XP)`, 'gold');
+            } else {
+                showToast(`🌸 أحسنتِ! تم تسجيل ${actual} ${c.type === 'moasasi' ? 'مهمة' : UNIT_LABELS[c.unit]}`, 'success');
+            }
+            saveState();
+            renderAllTasksView();
+            renderCatchupTab();
+        }
+
+        function undoLastCatchupLog(id) {
+            const c = state.catchups.find(x => x.id === id);
+            if (!c || !c.logs || c.logs.length === 0) return;
+            const last = c.logs.pop();
+            c.done = Math.max(0, Math.round((c.done - last.amount) * 100) / 100);
+            c.completedAt = null;
+            saveState();
+            renderCatchupTab();
+            renderAllTasksView();
+            showToast('تم التراجع عن آخر تسجيل بنجاح');
+        }
+
+        function togglePauseCatchup(id) {
+            const c = state.catchups.find(x => x.id === id);
+            if (!c) return;
+            c.paused = !c.paused;
+            saveState();
+            renderCatchupTab();
+            renderAllTasksView();
+        }
+
+        function deleteCatchup(id) {
+            showConfirm('حذف الاستدراك', 'هل أنتِ متأكدة من حذف هذا الاستدراك وسجله؟', () => {
+                state.catchups = state.catchups.filter(x => x.id !== id);
+                saveState();
+                renderCatchupTab();
+                renderAllTasksView();
+                showToast('تم حذف الاستدراك');
+            });
+        }
+
+        /* =========================================================================
+           دفتر فوائدي
+           ========================================================================= */
+        function openNoteModal(type = 'الختمة', subject = '', dateStr = selectedDateStr, editId = '') {
+            document.getElementById('note-edit-id').value = editId;
+            if (editId) {
+                const n = state.notes.find(x => x.id === editId);
+                if (!n) return;
+                document.getElementById('modal-note-title').textContent = 'تعديل الفائدة';
+                document.getElementById('note-type').value = n.type;
+                document.getElementById('note-subject').value = n.subject || '';
+                document.getElementById('note-text').value = n.text;
+            } else {
+                document.getElementById('modal-note-title').textContent = 'تدوين فائدة';
+                document.getElementById('note-type').value = type;
+                document.getElementById('note-subject').value = subject;
+                document.getElementById('note-text').value = '';
+            }
+            document.getElementById('form-note').dataset.date = dateStr;
+            openModal('modal-note');
+        }
+
+        function renderNotesTab() {
+            const filterTypes = ['الكل', 'الختمة', 'تدارس آية', 'القراءة المنزلية', 'السماع المنزلي', 'حضور الورشة', 'الاستدراك'];
+            const chipsEl = document.getElementById('notes-filter-chips');
+            chipsEl.innerHTML = '';
+            filterTypes.forEach(ft => {
+                const btn = document.createElement('button');
+                const active = currentNotesFilter === ft;
+                btn.className = `shrink-0 px-3 py-1 rounded-xl text-xs font-bold transition ${active ? 'bg-brand-600 text-white' : 'bg-plum-50 text-plum-600 hover:bg-plum-100'}`;
+                btn.textContent = ft;
+                btn.onclick = () => {
+                    currentNotesFilter = ft;
+                    renderNotesTab();
+                };
+                chipsEl.appendChild(btn);
+            });
+
+            const query = (document.getElementById('notes-search-input').value || '').trim().toLowerCase();
+            const filtered = [...state.notes]
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                .filter(n => currentNotesFilter === 'الكل' || n.type === currentNotesFilter)
+                .filter(n => !query || n.text.toLowerCase().includes(query) || (n.subject || '').toLowerCase().includes(query) || n.type.toLowerCase().includes(query));
+
+            const listEl = document.getElementById('notes-list');
+            listEl.innerHTML = '';
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-[1.75rem] p-8 text-center border border-plum-100 shadow-soft">
+                        <div class="text-4xl mb-2">📔</div>
+                        <p class="font-bold text-plum-800 text-sm">لا توجد فوائد مطابقة حالياً</p>
+                        <p class="text-xs text-plum-400 mt-1">دوني فوائدكِ من بطاقات التكاليف أو عبر زر «فائدة جديدة».</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(n => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-[1.5rem] p-4 border border-plum-100 shadow-soft';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-brand-50 text-brand-700">${n.type}</span>
+                            ${n.subject ? `<span class="text-[11px] font-medium text-plum-500">• ${n.subject}</span>` : ''}
+                        </div>
+                        <span class="text-[11px] text-plum-400 shrink-0">${n.date}</span>
+                    </div>
+                    <p class="text-sm text-plum-900 leading-relaxed whitespace-pre-wrap">${n.text}</p>
+                    <div class="flex items-center justify-end gap-2 mt-3 pt-2 border-t border-plum-50">
+                        <button onclick="openNoteModal('${n.type}', '', '${n.date}', '${n.id}')" class="text-[11px] font-bold text-plum-600 hover:text-plum-900">تعديل</button>
+                        <button onclick="deleteNote('${n.id}')" class="text-[11px] font-bold text-rose-500 hover:text-rose-700">حذف</button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function deleteNote(id) {
+            showConfirm('حذف الفائدة', 'هل أنتِ متأكدة من حذف هذه الفائدة؟', () => {
+                state.notes = state.notes.filter(x => x.id !== id);
+                saveState();
+                renderNotesTab();
+                showToast('تم حذف الفائدة');
+            });
+        }
+
+        /* =========================================================================
+           توليد التقرير اليومي (المخصص للنسخ إلى تلغرام)
+           ========================================================================= */
+        function getReportDataForDate(dateStr) {
+            const d = parseDateKey(dateStr);
+            const isFriday = getCustomDayIndex(d) === 6;
+            const dayName = AR_DAYS_SHORT[getCustomDayIndex(d)];
+
+            // التكاليف التي أُنجزت فعلياً في dateStr
+            const completedTasks = [];
+            if (isFriday) {
+                // الجمعة: نجمع ما استُدرك بتاريخ completedAt === dateStr
+                for (const [origDate, tasksObj] of Object.entries(state.dailyRecords)) {
+                    for (const [tid, rec] of Object.entries(tasksObj)) {
+                        if (rec.completedAt === dateStr) {
+                            const origDayName = AR_DAYS_SHORT[getCustomDayIndex(parseDateKey(origDate))];
+                            completedTasks.push({ label: `${TASK_DEFS[tid].reportLabel} (من ${origDayName})` });
+                        }
+                    }
+                }
+            } else {
+                const req = getRequiredTasksForDate(dateStr);
+                req.forEach(tid => {
+                    if (isTaskCompleted(dateStr, tid)) {
+                        completedTasks.push({ label: TASK_DEFS[tid].reportLabel });
+                    }
+                });
+            }
+
+            // الاستدراك الشخصي المنجز في dateStr
+            const catchupLogs = [];
+            state.catchups.forEach(c => {
+                (c.logs || []).forEach(lg => {
+                    if (lg.date === dateStr) {
+                        const unitTxt = c.type === 'moasasi' ? 'تعويض كامل' : `${lg.amount} ${UNIT_LABELS[c.unit]}`;
+                        catchupLogs.push(`${unitTxt} من ${c.name}.`);
+                    }
+                });
+            });
+
+            const reqCount = getRequiredTasksForDate(dateStr).length;
+            const isAllComplete = !isFriday && reqCount > 0 && completedTasks.length === reqCount;
+            const hasAny = completedTasks.length > 0 || catchupLogs.length > 0;
+
+            return { dayName, isFriday, isAllComplete, hasAny, completedTasks, catchupLogs };
+        }
+
+        function updateReportButtonState() {
+            const data = getReportDataForDate(selectedDateStr);
+            const btn = document.getElementById('btn-open-report');
+            const hint = document.getElementById('report-hint');
+            btn.disabled = !data.hasAny;
+            hint.classList.toggle('hidden', data.hasAny);
+        }
+
+        function generateReportText(dateStr) {
+            const data = getReportDataForDate(dateStr);
+            let lines = [];
+            if (data.isFriday) {
+                lines.push(`أتممت بعون الله من استدراك الجمعة (${dateStr}) 🌷`);
+            } else if (data.isAllComplete) {
+                lines.push(`أتممت بعون الله تكاليف ${data.dayName} (${dateStr}) 🌷`);
+            } else {
+                lines.push(`أتممت بعون الله من تكاليف ${data.dayName} (${dateStr}) 🌷`);
+            }
+
+            if (data.completedTasks.length > 0) {
+                lines.push('');
+                data.completedTasks.forEach(t => lines.push(`🎀 ${t.label} ✓`));
+            }
+
+            if (data.catchupLogs.length > 0) {
+                lines.push('');
+                lines.push('🌱 الاستدراك:');
+                data.catchupLogs.forEach(txt => lines.push(`✓ ${txt}`));
+            }
+
+            lines.push('');
+            lines.push('الحمد لله.');
+            lines.push('قليل دائم خير من كثير منقطع.');
+            return lines.join('\n');
+        }
+
+        /* =========================================================================
+           قسم إنجازاتي
+           ========================================================================= */
+        function renderAchievementsTab() {
+            const stats = calculateStats();
+            document.getElementById('ach-plant-icon').textContent = stats.levelObj.icon;
+            document.getElementById('ach-level-name').textContent = stats.levelObj.name;
+            document.getElementById('ach-xp-total').textContent = `${stats.totalXp} نقطة إنجاز (XP)`;
+
+            if (stats.nextLevelObj) {
+                const span = stats.nextLevelObj.minXp - stats.levelObj.minXp;
+                const progress = stats.totalXp - stats.levelObj.minXp;
+                const pct = Math.min(100, Math.round((progress / span) * 100));
+                document.getElementById('ach-next-level-label').textContent = `التالي: ${stats.nextLevelObj.name}`;
+                document.getElementById('ach-next-level-xp').textContent = `${stats.totalXp} / ${stats.nextLevelObj.minXp} XP`;
+                document.getElementById('ach-level-bar').style.width = `${pct}%`;
+            } else {
+                document.getElementById('ach-next-level-label').textContent = 'أعلى مستوى!';
+                document.getElementById('ach-next-level-xp').textContent = '👑';
+                document.getElementById('ach-level-bar').style.width = '100%';
+            }
+
+            document.getElementById('stat-completed-days').textContent = stats.completedDaysCount;
+            document.getElementById('stat-weekly-badges').textContent = stats.weeklyBadgesCount;
+            document.getElementById('stat-completed-catchups').textContent = stats.completedCatchupsCount;
+            document.getElementById('stat-week-pct').textContent = `${stats.weekPct}%`;
+
+            // تفصيل الأسبوع
+            const breakdownEl = document.getElementById('ach-week-breakdown');
+            breakdownEl.innerHTML = '';
+            const weekTargets = [
+                { id: 'khatma', max: 6 },
+                { id: 'tadarus', max: 6 },
+                { id: 'reading', max: 6 },
+                { id: 'listening', max: 6 },
+                { id: 'workshop', max: 2 },
+                { id: 'moasasi', max: 2 }
+            ];
+            weekTargets.forEach(wt => {
+                const def = TASK_DEFS[wt.id];
+                const cnt = stats.weekTaskCounts[wt.id] || 0;
+                const pct = Math.min(100, Math.round((cnt / wt.max) * 100));
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-bold text-plum-800">${def.icon} ${def.name}</span>
+                        <span class="font-bold text-plum-500">${cnt} / ${wt.max}</span>
+                    </div>
+                    <div class="w-full h-2 bg-plum-50 rounded-full overflow-hidden">
+                        <div class="progress-bar-fill h-full rounded-full bg-gradient-to-l from-brand-400 to-plum-500" style="width:${pct}%"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            });
+
+            // تقدم الاستدراكات الشخصية
+            const cpEl = document.getElementById('ach-catchup-progress');
+            cpEl.innerHTML = '';
+            if (state.catchups.length === 0) {
+                cpEl.innerHTML = '<p class="text-xs text-plum-400 text-center py-2">لا توجد استدراكات مضافة حالياً.</p>';
+            } else {
+                state.catchups.forEach(c => {
+                    const pct = Math.min(100, Math.round((c.done / c.total) * 100));
+                    const div = document.createElement('div');
+                    div.innerHTML = `
+                        <div class="flex items-center justify-between text-xs mb-1">
+                            <span class="font-bold text-plum-800">${c.name}</span>
+                            <span class="font-bold text-sage-600">${pct}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-plum-50 rounded-full overflow-hidden">
+                            <div class="progress-bar-fill h-full rounded-full bg-sage-500" style="width:${pct}%"></div>
+                        </div>
+                    `;
+                    cpEl.appendChild(div);
+                });
+            }
+
+            // الأوسمة
+            const badges = [
+                { icon: '🌟', name: 'نجمة البداية', desc: 'إنجاز أول تكليف', earned: stats.totalXp > 0 },
+                { icon: '🏆', name: 'كأس اليوم', desc: `${stats.completedDaysCount} يوم مكتمل`, earned: stats.completedDaysCount > 0 },
+                { icon: '💎', name: 'وسام الأسبوع', desc: `${stats.weeklyBadgesCount} أسبوع مكتمل`, earned: stats.weeklyBadgesCount > 0 },
+                { icon: '🌸', name: 'زهرة الاستدراك', desc: `${stats.catchupLogsCount} خطوة استدراك`, earned: stats.catchupLogsCount > 0 },
+                { icon: '🏅', name: 'وسام الاستدراك', desc: `${stats.completedCatchupsCount} تراكم منتهي`, earned: stats.completedCatchupsCount > 0 },
+                { icon: '📔', name: 'مدوّنة الفوائد', desc: `${state.notes.length} فائدة`, earned: state.notes.length > 0 }
+            ];
+            const badgesGrid = document.getElementById('ach-badges-grid');
+            badgesGrid.innerHTML = '';
+            badges.forEach(b => {
+                const div = document.createElement('div');
+                div.className = `rounded-2xl p-3 text-center border transition ${b.earned ? 'bg-gold-50/70 border-gold-200 shadow-sm' : 'bg-plum-50/40 border-plum-100 opacity-55 grayscale'}`;
+                div.innerHTML = `
+                    <div class="text-2xl mb-1">${b.icon}</div>
+                    <div class="text-xs font-extrabold text-plum-900">${b.name}</div>
+                    <div class="text-[10px] text-plum-500 mt-0.5">${b.desc}</div>
+                `;
+                badgesGrid.appendChild(div);
+            });
+        }
+
+        /* =========================================================================
+           ربط الأحداث وتهيئة التطبيق
+           ========================================================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            // تطبيق حجم الخط المحفوظ
+            document.documentElement.style.setProperty('--font-scale', state.fontScale || 1);
+
+            // شاشة الترحيب إذا لم يُسجل الاسم بعد
+            if (!state.userName) {
+                document.getElementById('welcome-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('app-container').classList.remove('hidden');
+                renderAllTasksView();
+            }
+
+            // نموذج الترحيب
+            document.getElementById('welcome-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('welcome-name-input').value.trim();
+                if (!name) return;
+                state.userName = name;
+                saveState();
+                document.getElementById('welcome-screen').classList.add('hidden');
+                document.getElementById('app-container').classList.remove('hidden');
+                renderAllTasksView();
+                launchConfetti();
+                showToast(`مرحباً بكِ يا ${name} في رحلتكِ المباركة 🌷`, 'gold');
+            });
+
+            // التنقل السفلي
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // تكبير وتصغير الخط
+            document.getElementById('btn-font-inc').addEventListener('click', () => {
+                state.fontScale = Math.min(1.25, Math.round(((state.fontScale || 1) + 0.08) * 100) / 100);
+                document.documentElement.style.setProperty('--font-scale', state.fontScale);
+                saveState();
+            });
+            document.getElementById('btn-font-dec').addEventListener('click', () => {
+                state.fontScale = Math.max(0.88, Math.round(((state.fontScale || 1) - 0.08) * 100) / 100);
+                document.documentElement.style.setProperty('--font-scale', state.fontScale);
+                saveState();
+            });
+
+            // أزرار التقويم
+            document.getElementById('btn-prev-week').addEventListener('click', () => {
+                currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+                renderWeekCalendar();
+            });
+            document.getElementById('btn-next-week').addEventListener('click', () => {
+                currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+                renderWeekCalendar();
+            });
+            document.getElementById('btn-go-today').addEventListener('click', () => {
+                todayStr = formatDateKey(new Date());
+                selectedDateStr = todayStr;
+                currentWeekStart = getSaturdayOfWeek(new Date());
+                renderAllTasksView();
+            });
+
+            // الاستدراك الشخصي
+            document.getElementById('btn-add-catchup').addEventListener('click', () => openCatchupModal());
+            document.getElementById('catchup-type').addEventListener('change', updateCatchupFormUI);
+            document.getElementById('catchup-unit').addEventListener('change', updateCatchupFormUI);
+            document.getElementById('catchup-total').addEventListener('input', updateCatchupEstimate);
+            document.getElementById('catchup-daily').addEventListener('input', updateCatchupEstimate);
+
+            document.getElementById('form-catchup').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('catchup-edit-id').value;
+                const type = document.getElementById('catchup-type').value;
+                const name = document.getElementById('catchup-name').value.trim();
+                const isMoasasi = type === 'moasasi';
+                const unit = isMoasasi ? 'tasks' : document.getElementById('catchup-unit').value;
+                const total = isMoasasi ? 1 : parseFloat(document.getElementById('catchup-total').value);
+                const dailyAmount = isMoasasi ? 1 : (parseFloat(document.getElementById('catchup-daily').value) || total);
+
+                if (editId) {
+                    const c = state.catchups.find(x => x.id === editId);
+                    if (c) {
+                        c.type = type;
+                        c.name = name;
+                        c.unit = unit;
+                        c.total = Math.max(c.done, total);
+                        c.dailyAmount = dailyAmount;
+                    }
+                    showToast('تم تحديث الاستدراك بنجاح', 'success');
+                } else {
+                    state.catchups.push({
+                        id: 'cu_' + Date.now(),
+                        type,
+                        name,
+                        unit,
+                        total,
+                        done: 0,
+                        dailyAmount,
+                        paused: false,
+                        createdAt: todayStr,
+                        logs: []
+                    });
+                    showToast('تمت إضافة الاستدراك إلى خطتكِ 🌱', 'success');
+                }
+                saveState();
+                closeModal('modal-catchup');
+                renderCatchupTab();
+                renderAllTasksView();
+            });
+
+            document.getElementById('form-catchup-log').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('catchup-log-id').value;
+                const amt = parseFloat(document.getElementById('catchup-log-amount').value);
+                logCatchupProgress(id, amt);
+                closeModal('modal-catchup-log');
+            });
+
+            // الفوائد
+            document.getElementById('btn-add-note-direct').addEventListener('click', () => openNoteModal('الختمة', '', todayStr));
+            document.getElementById('notes-search-input').addEventListener('input', renderNotesTab);
+            document.getElementById('form-note').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('note-edit-id').value;
+                const type = document.getElementById('note-type').value;
+                const subject = document.getElementById('note-subject').value.trim();
+                const text = document.getElementById('note-text').value.trim();
+                if (!text) return;
+
+                if (editId) {
+                    const n = state.notes.find(x => x.id === editId);
+                    if (n) {
+                        n.type = type;
+                        n.subject = subject;
+                        n.text = text;
+                    }
+                    showToast('تم تعديل الفائدة بنجاح', 'success');
+                } else {
+                    state.notes.push({
+                        id: 'nt_' + Date.now(),
+                        date: e.target.dataset.date || todayStr,
+                        type,
+                        subject,
+                        text,
+                        createdAt: Date.now()
+                    });
+                    showToast('تم حفظ الفائدة في دفتركِ 📔', 'success');
+                }
+                saveState();
+                closeModal('modal-note');
+                if (!document.getElementById('tab-notes').classList.contains('hidden')) {
+                    renderNotesTab();
+                }
+            });
+
+            // التقرير اليومي والنسخ
+            document.getElementById('btn-open-report').addEventListener('click', () => {
+                document.getElementById('report-preview-text').value = generateReportText(selectedDateStr);
+                openModal('modal-report');
+            });
+
+            document.getElementById('btn-copy-report').addEventListener('click', () => {
+                const textarea = document.getElementById('report-preview-text');
+                textarea.select();
+                textarea.setSelectionRange(0, 99999);
+                try {
+                    const ok = document.execCommand('copy');
+                    if (ok) {
+                        showToast('تم نسخ تقريركِ بنجاح. يمكنكِ الآن لصقه في مجموعة تلغرام', 'success');
+                        closeModal('modal-report');
+                    } else {
+                        showToast('حددي النص واضغطي نسخ يدوياً', 'default');
+                    }
+                } catch (e) {
+                    showToast('حددي النص واضغطي نسخ يدوياً', 'default');
+                }
+            });
+
+            // الإعدادات والنسخ الاحتياطي
+            document.getElementById('btn-open-settings').addEventListener('click', () => {
+                document.getElementById('settings-name-input').value = state.userName || '';
+                openModal('modal-settings');
+            });
+
+            document.getElementById('btn-save-name').addEventListener('click', () => {
+                const newName = document.getElementById('settings-name-input').value.trim();
+                if (!newName) return;
+                state.userName = newName;
+                saveState();
+                renderDashboard();
+                showToast('تم تحديث الاسم بنجاح', 'success');
+            });
+
+            document.getElementById('btn-export-data').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `diploma-backup-${todayStr}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('تم تصدير النسخة الاحتياطية بنجاح', 'success');
+            });
+
+            document.getElementById('input-import-data').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const imported = JSON.parse(ev.target.result);
+                        if (typeof imported !== 'object' || !imported.dailyRecords) {
+                            throw new Error('ملف غير صالح');
+                        }
+                        state = { ...getDefaultState(), ...imported };
+                        saveState();
+                        closeModal('modal-settings');
+                        renderAllTasksView();
+                        showToast('تم استيراد النسخة الاحتياطية بنجاح ✨', 'success');
+                    } catch (err) {
+                        showToast('عذراً، الملف المختار غير صالح للاستيراد', 'error');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            document.getElementById('btn-reset-app').addEventListener('click', () => {
+                showConfirm(
+                    'إعادة ضبط التطبيق',
+                    'سيتم حذف بيانات هذا التطبيق فقط (ولن تتأثر بيانات أي تطبيق آخر). هل أنتِ متأكدة؟',
+                    () => {
+                        localStorage.removeItem(STORAGE_KEY);
+                        location.reload();
+                    }
+                );
+            });
+
+            // أزرار نافذة التأكيد
+            document.getElementById('confirm-yes').addEventListener('click', () => {
+                closeModal('modal-confirm');
+                if (confirmCallback) confirmCallback();
+                confirmCallback = null;
+            });
+            document.getElementById('confirm-no').addEventListener('click', () => {
+                closeModal('modal-confirm');
+                confirmCallback = null;
+            });
+
+            // تشغيل مزامنة المؤقتات كل ثانية وعند العودة للصفحة
+            timerInterval = setInterval(() => {
+                syncTimersOnTick();
+                renderDailyQuote();
+            }, 1000);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    syncTimersOnTick();
+                    renderDailyQuote();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
